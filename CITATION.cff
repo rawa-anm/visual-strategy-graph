@@ -10,8 +10,8 @@ type: software
 version: 1.0.0
 date-released: 2026-12-10
 license: Apache-2.0
-url: "https://github.com/rawanga/visual-strategy-graph"
-repository-code: "https://github.com/rawanga/visual-strategy-graph"
+url: "https://github.com/rawa-anm/visual-strategy-graph"
+repository-code: "https://github.com/rawa-anm/visual-strategy-graph"
 authors:
   - family-names: Maltsev
     given-names: Andrei
