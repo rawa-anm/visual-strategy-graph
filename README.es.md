@@ -104,18 +104,34 @@ Una estrategia mínima — reversión a la media por RSI con bloque de riesgo:
 
 Evalúela contra una instantánea de mercado:
 
-```ts
-import { evaluate } from 'visual-strategy-graph/core'
+> **No se necesita cuenta en ningún registro.** El paquete se sirve directamente
+> desde el release etiquetado mediante jsDelivr, y cualquier archivo también está
+> disponible en GitHub:
+>
+> ```bash
+> # JSON Schema — valide un grafo en cualquier sitio
+> curl -O https://cdn.jsdelivr.net/gh/rawa-anm/visual-strategy-graph@v1.0.0/schema/strategy-graph.v1.json
+>
+> # o clone el repositorio
+> git clone --branch v1.0.0 https://github.com/rawa-anm/visual-strategy-graph.git
+> ```
 
-const result = evaluate(graph, {
-  candles: await adapter.getCandles('BTC', '15m', 200),
-  ticker:  await adapter.getTicker('BTC'),
-  orderBook: await adapter.getOrderBook('BTC'),   // puede ser null
-  news:      await adapter.getNews('BTC'),        // puede ser null
-})
 
-// → { finalAction: 'LONG', finalScore: 62, confidence: 71, ... }
+Este repositorio contiene el **formato**, no una implementación. El grafo lo evalúa
+su propio motor — el único requisito es respetar
+[el contrato de evaluación](schema/evaluation-contract.v1.json). Compruébelo:
+
+```bash
+node conformance/run.mjs --impl ./your-impl.mjs
 ```
+
+Su módulo exporta `validate(graph)` y `evaluate(graph, snapshot)`; el runner ejecuta
+los 7 vectores e informa qué comprobación divergió. Cuando todas pasan, su motor es
+conforme.
+
+Una implementación de referencia de este mismo contrato corre en el navegador:
+[hl-demo.rawanga.es](https://hl-demo.rawanga.es/?utm_source=github&utm_medium=readme&utm_campaign=vsg)
+(usuario `demo` / `demo`).
 
 Tres cosas a tener en cuenta:
 

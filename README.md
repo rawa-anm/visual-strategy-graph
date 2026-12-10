@@ -102,18 +102,33 @@ A minimal strategy — RSI mean reversion with a risk block:
 
 Evaluate it against a market snapshot:
 
-```ts
-import { evaluate } from 'visual-strategy-graph/core'
+> **No registry account needed.** The package is served straight from the tagged
+> release by jsDelivr, and every file is also fetchable from GitHub:
+>
+> ```bash
+> # JSON Schema — validate a graph anywhere
+> curl -O https://cdn.jsdelivr.net/gh/rawa-anm/visual-strategy-graph@v1.0.0/schema/strategy-graph.v1.json
+>
+> # or vendor the repo
+> git clone --branch v1.0.0 https://github.com/rawa-anm/visual-strategy-graph.git
+> ```
 
-const result = evaluate(graph, {
-  candles: await adapter.getCandles('BTC', '15m', 200),
-  ticker:  await adapter.getTicker('BTC'),
-  orderBook: await adapter.getOrderBook('BTC'),   // may be null
-  news:      await adapter.getNews('BTC'),        // may be null
-})
 
-// → { finalAction: 'LONG', finalScore: 62, confidence: 71, ... }
+This repository ships the **format**, not an implementation. You evaluate the graph
+with your own engine — the only requirement is that it obeys
+[the evaluation contract](schema/evaluation-contract.v1.json). Verify it:
+
+```bash
+node conformance/run.mjs --impl ./your-impl.mjs
 ```
+
+Your module exports `validate(graph)` and `evaluate(graph, snapshot)`; the runner
+drives the 7 vectors and reports which check diverged. When all pass, your engine
+is conforming.
+
+A reference implementation of exactly this contract runs in the browser at
+[hl-demo.rawanga.es](https://hl-demo.rawanga.es/?utm_source=github&utm_medium=readme&utm_campaign=vsg)
+(login `demo` / `demo`).
 
 Three things to note:
 

@@ -104,18 +104,33 @@ VSG также описывает **входы деривативного рын
 
 Оцените её на рыночном снимке:
 
-```ts
-import { evaluate } from 'visual-strategy-graph/core'
+> **Аккаунт в реестре не нужен.** Пакет раздаётся прямо из тегированного релиза
+> через jsDelivr, а любой файл доступен и с GitHub:
+>
+> ```bash
+> # JSON Schema — проверяйте граф где угодно
+> curl -O https://cdn.jsdelivr.net/gh/rawa-anm/visual-strategy-graph@v1.0.0/schema/strategy-graph.v1.json
+>
+> # или склонируйте репозиторий
+> git clone --branch v1.0.0 https://github.com/rawa-anm/visual-strategy-graph.git
+> ```
 
-const result = evaluate(graph, {
-  candles: await adapter.getCandles('BTC', '15m', 200),
-  ticker:  await adapter.getTicker('BTC'),
-  orderBook: await adapter.getOrderBook('BTC'),   // может быть null
-  news:      await adapter.getNews('BTC'),        // может быть null
-})
 
-// → { finalAction: 'LONG', finalScore: 62, confidence: 71, ... }
+Репозиторий содержит **формат**, а не реализацию. Граф вычисляет ваш собственный
+движок — единственное требование: соблюдать
+[контракт вычисления](schema/evaluation-contract.v1.json). Проверка:
+
+```bash
+node conformance/run.mjs --impl ./your-impl.mjs
 ```
+
+Ваш модуль экспортирует `validate(graph)` и `evaluate(graph, snapshot)`; раннер
+прогоняет 7 векторов и сообщает, какая проверка разошлась. Когда проходят все —
+движок совместим.
+
+Эталонная реализация ровно этого контракта работает в браузере:
+[hl-demo.rawanga.es](https://hl-demo.rawanga.es/?utm_source=github&utm_medium=readme&utm_campaign=vsg)
+(логин `demo` / `demo`).
 
 Три вещи, которые стоит отметить:
 
