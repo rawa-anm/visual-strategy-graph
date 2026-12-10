@@ -1,0 +1,92 @@
+{
+  "description": "Malformed graphs must be rejected by schema validation.",
+  "cases": [
+    {
+      "why": "unknown node kind",
+      "graph": {
+        "vsg": "1.0",
+        "id": "v",
+        "name": "vector",
+        "timeframe": "15m",
+        "nodes": [
+          {
+            "id": "x",
+            "kind": "ind_nonexistent",
+            "params": {}
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "why": "missing exec_order is allowed but empty nodes is not",
+      "graph": {
+        "vsg": "1.0",
+        "id": "v",
+        "name": "vector",
+        "timeframe": "15m",
+        "nodes": [],
+        "edges": []
+      }
+    },
+    {
+      "why": "bad timeframe",
+      "graph": {
+        "vsg": "1.0",
+        "id": "v",
+        "name": "vector",
+        "timeframe": "7m",
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "ind_rsi",
+            "params": {}
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "why": "duplicate node id",
+      "graph": {
+        "vsg": "1.0",
+        "id": "v",
+        "name": "vector",
+        "timeframe": "15m",
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "ind_rsi",
+            "params": {}
+          },
+          {
+            "id": "a",
+            "kind": "ind_macd",
+            "params": {}
+          }
+        ],
+        "edges": []
+      }
+    },
+    {
+      "why": "wrong vsg version",
+      "graph": {
+        "vsg": "2.0",
+        "id": "v",
+        "name": "vector",
+        "timeframe": "15m",
+        "nodes": [
+          {
+            "id": "a",
+            "kind": "ind_rsi",
+            "params": {}
+          }
+        ],
+        "edges": []
+      }
+    }
+  ],
+  "expected": {
+    "allRejected": true
+  }
+}

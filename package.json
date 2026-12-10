@@ -1,0 +1,53 @@
+{
+  "name": "visual-strategy-graph",
+  "version": "1.0.0",
+  "description": "Open format for describing trading strategies as directed graphs of typed nodes — JSON Schema, evaluation contract and conformance suite.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "keywords": [
+    "trading",
+    "strategy",
+    "graph",
+    "node-editor",
+    "visual-programming",
+    "hyperliquid",
+    "quant",
+    "specification",
+    "json-schema",
+    "conformance"
+  ],
+  "homepage": "https://hl-demo.rawanga.es/?utm_source=npm&utm_medium=package&utm_campaign=vsg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rawanga/visual-strategy-graph.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rawanga/visual-strategy-graph/issues"
+  },
+  "files": [
+    "SPECIFICATION.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "llms.txt",
+    "docs/",
+    "schema/",
+    "conformance/",
+    "examples/"
+  ],
+  "exports": {
+    "./spec": "./SPECIFICATION.md",
+    "./schema": "./schema/strategy-graph.v1.json",
+    "./contract": "./schema/evaluation-contract.v1.json",
+    "./nodes": "./docs/nodes.md"
+  },
+  "scripts": {
+    "test": "node conformance/run.mjs",
+    "conformance": "node conformance/run.mjs",
+    "valid": "node -e \"JSON.parse(require('fs').readFileSync('schema/strategy-graph.v1.json'));JSON.parse(require('fs').readFileSync('schema/evaluation-contract.v1.json'));console.log('schema ok')\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false
+}

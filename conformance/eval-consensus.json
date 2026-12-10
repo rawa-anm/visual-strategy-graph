@@ -1,0 +1,122 @@
+{
+  "description": "Three bullish indicators into logic_consensus must aggregate and pass the gate.",
+  "graph": {
+    "vsg": "1.0",
+    "id": "eval-consensus",
+    "name": "Consensus of three",
+    "timeframe": "15m",
+    "nodes": [
+      {
+        "id": "q",
+        "kind": "feed_quotes",
+        "params": {}
+      },
+      {
+        "id": "a",
+        "kind": "ind_rsi",
+        "params": {
+          "period": 14,
+          "oversold": 35,
+          "overbought": 65
+        }
+      },
+      {
+        "id": "b",
+        "kind": "ind_macd",
+        "params": {
+          "fast": 12,
+          "slow": 26,
+          "signal": 9
+        }
+      },
+      {
+        "id": "c",
+        "kind": "ind_donchian",
+        "params": {
+          "period": 20,
+          "breakoutBufferPct": 0.05
+        }
+      },
+      {
+        "id": "cons",
+        "kind": "logic_consensus",
+        "params": {
+          "minConfidence": 55
+        }
+      },
+      {
+        "id": "exec",
+        "kind": "exec_order",
+        "params": {
+          "minScore": 24,
+          "orderType": "Market IOC"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "fromNode": "q",
+        "fromPort": "stream",
+        "toNode": "a",
+        "toPort": "in"
+      },
+      {
+        "id": "e2",
+        "fromNode": "q",
+        "fromPort": "stream",
+        "toNode": "b",
+        "toPort": "in"
+      },
+      {
+        "id": "e3",
+        "fromNode": "q",
+        "fromPort": "stream",
+        "toNode": "c",
+        "toPort": "in"
+      },
+      {
+        "id": "e4",
+        "fromNode": "a",
+        "fromPort": "signal",
+        "toNode": "cons",
+        "toPort": "a"
+      },
+      {
+        "id": "e5",
+        "fromNode": "b",
+        "fromPort": "signal",
+        "toNode": "cons",
+        "toPort": "b"
+      },
+      {
+        "id": "e6",
+        "fromNode": "c",
+        "fromPort": "signal",
+        "toNode": "cons",
+        "toPort": "c"
+      },
+      {
+        "id": "e7",
+        "fromNode": "cons",
+        "fromPort": "out",
+        "toNode": "exec",
+        "toPort": "in"
+      }
+    ]
+  },
+  "snapshot": {
+    "candles": {
+      "count": 120,
+      "shape": "bullish_alignment"
+    },
+    "ticker": {
+      "change24hPct": 1.4
+    }
+  },
+  "expected": {
+    "finalAction": "LONG",
+    "consensusTriggered": true,
+    "confidenceMin": 55
+  }
+}

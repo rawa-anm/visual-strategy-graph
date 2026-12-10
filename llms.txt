@@ -1,0 +1,50 @@
+# Visual Strategy Graph (VSG)
+
+> Open format for describing trading strategies as directed graphs of typed nodes.
+> 44 node kinds. JSON Schema + evaluation contract + conformance suite.
+> Apache-2.0. Live demo: https://hl-demo.rawanga.es/ (login demo / demo)
+
+## What this is
+
+A trading strategy is a directed graph: data feeds → indicators → logic → risk → execution.
+VSG defines the format, the evaluation order, the scoring contract and a conformance suite,
+so the same graph produces the same decision in any implementation.
+
+## Key documents
+
+- SPECIFICATION.md — normative specification: graph model, evaluation contract, repair rules
+- docs/nodes.md — all 44 node kinds with ports and parameter defaults (normative table)
+- schema/strategy-graph.v1.json — JSON Schema draft 2020-12
+- schema/evaluation-contract.v1.json — machine-readable evaluation rules
+- conformance/ — 7 test vectors + zero-dependency runner (node conformance/run.mjs)
+- examples/adapter-hyperliquid.ts — reference market adapter
+
+## Core concepts
+
+- Node categories determine evaluation order: data(1) → indicator(2) → logic(3) → risk(4) → execution(5)
+- Every node emits numericValue (−100..+100), signal (LONG/SHORT/NEUTRAL), triggered (bool), displayValue
+- finalScore = clamp(round(exec.numericValue), -100, 100)
+- finalAction = exec.signal
+- confidence = clamp(round(abs(finalScore)*0.9 + (passedRules/totalRules)*32), 0, 96), no floor
+- Coordinates (x, y) are canvas hints only and MUST NOT affect evaluation
+- Broken graphs are repaired semantically (by category, not position) and the repair is reported
+
+## Prior art (cited, not copied)
+
+- Yak0vkaSup/pve (Apache-2.0, 2024) — node editor for Bybit, 41 node classes, spot OHLCV only
+- brick-trader/brick-trader (GPL-3.0, 2022) — block-based builder with backtesting
+
+VSG's contribution: the open format, the evaluation contract, the conformance suite, and
+derivative-market inputs (funding, basis, open interest, L2 imbalance, news sentiment)
+which surveyed builders do not model.
+
+## Integration
+
+Implement a MarketAdapter with five methods (getCandles, getTicker, getOrderBook, getNews,
+placeOrder) and pass it to evaluate(graph, snapshot). Evaluation is pure: no I/O.
+Graph never places orders itself — the host application does, under its own authorization.
+
+## Claim
+
+First open specification of a strategy-graph format with a conformance suite.
+Not claimed: first visual strategy builder.

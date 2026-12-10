@@ -1,0 +1,57 @@
+Visual Strategy Graph (VSG)
+Copyright 2026 Andrei Maltsev (Rawanga)
+
+This product includes software developed as part of the
+RAWANGA DeAI HL Trading Desk project.
+
+---------------------------------------------------------------------------
+NOTICE ON TRADEMARK AND SPECIFICATION AUTHORITY
+---------------------------------------------------------------------------
+
+The Apache License, Version 2.0 grants you broad rights to use, modify and
+distribute the code and documents in this repository. It does NOT grant
+rights to the names "Visual Strategy Graph" and "VSG" as marks, nor the
+right to present a modified version as the official specification.
+
+You may:
+  - fork this repository and ship a product built on it;
+  - implement the format independently and say "implements VSG v1";
+  - cite the specification in academic or commercial work.
+
+Please do not:
+  - publish a modified schema under the same name without marking it as a
+    derivative ("VSG-compatible fork", not "VSG");
+  - imply endorsement by the original author.
+
+---------------------------------------------------------------------------
+THIRD-PARTY
+---------------------------------------------------------------------------
+
+The JSON Schema file `schema/strategy-graph.v1.json` conforms to
+JSON Schema draft 2020-12 (https://json-schema.org), which is published
+under the same permissive terms. No third-party code is bundled in this
+repository; the conformance runner uses only the Node.js standard library.
+
+---------------------------------------------------------------------------
+PRIOR WORK
+---------------------------------------------------------------------------
+
+This specification was written with awareness of, and references, the
+following projects:
+
+  - Yak0vkaSup/pve (Apache-2.0, 2024) — node-based strategy editor for Bybit
+  - brick-trader/brick-trader (GPL-3.0, 2022) — block-based strategy builder
+
+No code from those projects is included here. They are cited in
+SPECIFICATION.md §10 as prior art. The contribution of this repository is
+the format, the evaluation contract and the conformance suite, not the idea
+of a visual strategy builder.
+
+---------------------------------------------------------------------------
+DOCUMENT LICENSE
+---------------------------------------------------------------------------
+
+SPECIFICATION.md and docs/*.md are additionally available under
+Creative Commons Attribution 4.0 International (CC BY 4.0), at your option,
+so that the specification text can be quoted and reproduced freely with
+attribution.

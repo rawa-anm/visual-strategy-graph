@@ -1,0 +1,71 @@
+{
+  "description": "An edge outgoing from exec_order must be dropped; graph stays acyclic.",
+  "graph": {
+    "vsg": "1.0",
+    "id": "repair-cycles",
+    "name": "Execution loop",
+    "timeframe": "15m",
+    "nodes": [
+      {
+        "id": "q",
+        "kind": "feed_quotes",
+        "params": {}
+      },
+      {
+        "id": "rsi",
+        "kind": "ind_rsi",
+        "params": {
+          "period": 14,
+          "oversold": 35,
+          "overbought": 65
+        }
+      },
+      {
+        "id": "exec",
+        "kind": "exec_order",
+        "params": {
+          "minScore": 24,
+          "orderType": "Market IOC"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "fromNode": "q",
+        "fromPort": "stream",
+        "toNode": "rsi",
+        "toPort": "in"
+      },
+      {
+        "id": "e2",
+        "fromNode": "rsi",
+        "fromPort": "signal",
+        "toNode": "exec",
+        "toPort": "in"
+      },
+      {
+        "id": "e3",
+        "fromNode": "exec",
+        "fromPort": "sig",
+        "toNode": "rsi",
+        "toPort": "in"
+      }
+    ]
+  },
+  "snapshot": {
+    "candles": {
+      "count": 120,
+      "shape": "neutral"
+    },
+    "ticker": {
+      "change24hPct": 0
+    }
+  },
+  "expected": {
+    "droppedEdgeIds": [
+      "e3"
+    ],
+    "acyclic": true
+  }
+}

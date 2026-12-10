@@ -1,0 +1,31 @@
+{
+  "title": "Visual Strategy Graph (VSG) — Specification v1.0",
+  "description": "<p>An open format for describing trading strategies as directed graphs of typed nodes.</p><p>VSG defines: a 44-kind node taxonomy (6 data feeds, 31 indicators, 4 logic gates, 2 risk blocks, 1 execution node), a deterministic evaluation contract (category order, score range −100..+100, confidence formula without a floor), semantic graph-repair rules, a JSON Schema (draft 2020-12), and a conformance suite of 7 vectors with a zero-dependency runner.</p><p>Exchange access is delegated to a MarketAdapter and is outside the scope of the format: evaluation is pure and performs no I/O.</p><p>The format models derivative-market inputs as first-class nodes — funding rate, mark/oracle basis, open interest, L2 order-book imbalance, news sentiment — in addition to classical technical indicators.</p>",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Maltsev, Andrei",
+      "affiliation": "Rawanga AI"
+    }
+  ],
+  "keywords": [
+    "trading strategies",
+    "visual programming",
+    "node graph",
+    "specification",
+    "conformance",
+    "algorithmic trading",
+    "derivatives",
+    "JSON Schema"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/rawanga/visual-strategy-graph",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Reference implementation: https://hl-demo.rawanga.es/ (public demo, login demo/demo)."
+}

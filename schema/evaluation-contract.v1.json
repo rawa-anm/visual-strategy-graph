@@ -1,0 +1,107 @@
+{
+  "vsg": "1.0",
+  "evaluationOrder": [
+    "data",
+    "indicator",
+    "logic",
+    "risk",
+    "execution"
+  ],
+  "categoryRank": {
+    "data": 1,
+    "indicator": 2,
+    "logic": 3,
+    "risk": 4,
+    "execution": 5
+  },
+  "scoreRange": {
+    "min": -100,
+    "max": 100
+  },
+  "stanceThresholds": {
+    "default": 18,
+    "consensus": 22,
+    "rsiTriggered": 25,
+    "quotes": 15
+  },
+  "confidence": {
+    "formula": "min(96, round(abs(finalScore)*0.9 + (passedRules/totalRules)*32))",
+    "floor": "none",
+    "ceiling": 96
+  },
+  "finalAction": {
+    "LONG": "exec.signal == LONG",
+    "SHORT": "exec.signal == SHORT",
+    "HOLD": "otherwise"
+  },
+  "entryGate": {
+    "minScore": "exec_order.params.minScore",
+    "libraryDefault": 24
+  },
+  "graphRepair": {
+    "principle": "semantic, not geometric",
+    "rules": [
+      "drop edges referencing missing nodes",
+      "drop all edges outgoing from exec_order (prevents cycles)",
+      "exec without incoming edge: attach from nearest semantic predecessor",
+      "risk node with no incoming AND no outgoing: splice before execution",
+      "risk node with incoming but no outgoing: attach to execution",
+      "orphan logic node: splice into chain before execution"
+    ],
+    "mustReport": "repairedEdges + rescuedNodes in the result"
+  },
+  "nodeCount": {
+    "total": 44,
+    "data": 6,
+    "indicator": 31,
+    "logic": 4,
+    "risk": 2,
+    "execution": 1
+  },
+  "paramsPerNode": {
+    "feed_quotes": 1,
+    "feed_orderbook": 2,
+    "feed_news": 1,
+    "ind_ema_cross": 3,
+    "ind_rsi": 3,
+    "ind_macd": 3,
+    "ind_bollinger": 2,
+    "ind_donchian": 2,
+    "ind_volume": 2,
+    "ind_atr": 1,
+    "ind_stoch": 4,
+    "ind_stoch_rsi": 3,
+    "ind_adx": 2,
+    "ind_cci": 3,
+    "ind_williams": 3,
+    "ind_roc": 2,
+    "ind_keltner": 2,
+    "ind_supertrend": 2,
+    "ind_ichimoku": 0,
+    "ind_psar": 2,
+    "ind_aroon": 1,
+    "ind_vortex": 1,
+    "ind_linreg": 2,
+    "ind_zscore": 2,
+    "ind_choppiness": 2,
+    "ind_obv": 2,
+    "ind_mfi": 3,
+    "ind_cmf": 2,
+    "ind_force": 2,
+    "ind_ao": 1,
+    "ind_vol_delta": 2,
+    "ind_pivots": 1,
+    "ind_vwap_dev": 1,
+    "ind_hma": 2,
+    "feed_funding": 1,
+    "feed_basis": 1,
+    "feed_oi": 1,
+    "logic_and": 0,
+    "logic_or": 0,
+    "logic_consensus": 1,
+    "logic_threshold": 1,
+    "risk_guard": 5,
+    "risk_trailing": 6,
+    "exec_order": 2
+  }
+}

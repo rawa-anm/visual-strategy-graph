@@ -1,0 +1,78 @@
+{
+  "description": "null order book and null news must yield NEUTRAL on dependent nodes, never throw.",
+  "graph": {
+    "vsg": "1.0",
+    "id": "degraded-data",
+    "name": "Degraded data",
+    "timeframe": "15m",
+    "nodes": [
+      {
+        "id": "ob",
+        "kind": "feed_orderbook",
+        "params": {
+          "minImbalancePct": 12,
+          "maxSpreadBps": 15
+        }
+      },
+      {
+        "id": "news",
+        "kind": "feed_news",
+        "params": {
+          "minSentiment": 18
+        }
+      },
+      {
+        "id": "and",
+        "kind": "logic_and",
+        "params": {}
+      },
+      {
+        "id": "exec",
+        "kind": "exec_order",
+        "params": {
+          "minScore": 24,
+          "orderType": "Market IOC"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "fromNode": "ob",
+        "fromPort": "signal",
+        "toNode": "and",
+        "toPort": "a"
+      },
+      {
+        "id": "e2",
+        "fromNode": "news",
+        "fromPort": "signal",
+        "toNode": "and",
+        "toPort": "b"
+      },
+      {
+        "id": "e3",
+        "fromNode": "and",
+        "fromPort": "out",
+        "toNode": "exec",
+        "toPort": "in"
+      }
+    ]
+  },
+  "snapshot": {
+    "candles": {
+      "count": 120,
+      "shape": "neutral"
+    },
+    "ticker": {
+      "change24hPct": 0
+    },
+    "orderBook": null,
+    "news": null
+  },
+  "expected": {
+    "throws": false,
+    "finalAction": "HOLD",
+    "dependentNodes": "NEUTRAL"
+  }
+}

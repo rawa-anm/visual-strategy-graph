@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this specification, please cite it as below."
+title: "Visual Strategy Graph (VSG) — Specification v1.0"
+abstract: >-
+  An open format for describing trading strategies as directed graphs of typed nodes.
+  Defines a 44-kind node taxonomy, a deterministic evaluation contract, semantic graph
+  repair rules, and a conformance suite. Exchange access is delegated to an adapter and
+  is outside the scope of the format.
+type: software
+version: 1.0.0
+date-released: 2026-12-10
+license: Apache-2.0
+url: "https://github.com/rawanga/visual-strategy-graph"
+repository-code: "https://github.com/rawanga/visual-strategy-graph"
+authors:
+  - family-names: Maltsev
+    given-names: Andrei
+    affiliation: "Rawanga AI"
+keywords:
+  - trading strategies
+  - visual programming
+  - node graph
+  - specification
+  - conformance
+  - algorithmic trading
+  - derivatives
+preferred-citation:
+  type: generic
+  title: "Visual Strategy Graph (VSG): an open format for node-based trading strategies"
+  authors:
+    - family-names: Maltsev
+      given-names: Andrei
+  year: 2026
+  version: 1.0.0

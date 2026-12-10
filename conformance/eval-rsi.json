@@ -1,0 +1,64 @@
+{
+  "description": "Single RSI node in oversold zone must produce a positive score and LONG stance.",
+  "graph": {
+    "vsg": "1.0",
+    "id": "eval-rsi",
+    "name": "RSI oversold",
+    "timeframe": "15m",
+    "nodes": [
+      {
+        "id": "q",
+        "kind": "feed_quotes",
+        "params": {}
+      },
+      {
+        "id": "rsi",
+        "kind": "ind_rsi",
+        "params": {
+          "period": 14,
+          "oversold": 35,
+          "overbought": 65
+        }
+      },
+      {
+        "id": "exec",
+        "kind": "exec_order",
+        "params": {
+          "minScore": 24,
+          "orderType": "Market IOC"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "fromNode": "q",
+        "fromPort": "stream",
+        "toNode": "rsi",
+        "toPort": "in"
+      },
+      {
+        "id": "e2",
+        "fromNode": "rsi",
+        "fromPort": "signal",
+        "toNode": "exec",
+        "toPort": "in"
+      }
+    ]
+  },
+  "snapshot": {
+    "candles": {
+      "count": 120,
+      "shape": "rsi_below_35"
+    },
+    "ticker": {
+      "change24hPct": 0
+    }
+  },
+  "expected": {
+    "finalAction": "LONG",
+    "scoreSign": "positive",
+    "confidenceMin": 40,
+    "execTriggeredSuppressed": false
+  }
+}
