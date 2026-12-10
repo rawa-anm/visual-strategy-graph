@@ -223,6 +223,23 @@ Issues и pull requests приветствуются, особенно:
 
 ---
 
+## Архивная запись
+
+Спецификация отложена в двух независимых публичных архивах, которые вы не
+контролируете задним числом. Оба снимка сделаны **10.12.2026** — эта дата и есть
+запись первенства для данного документа.
+
+| Архив | Идентификатор | Что фиксирует |
+| :- | :- | :- |
+| Software Heritage | [`swh:1:rev:8a7be369deef988bc380bba4a3acdd74e70893ea`](https://archive.softwareheritage.org/browse/revision/8a7be369deef988bc380bba4a3acdd74e70893ea/) | Дерево исходников, коммит и историю целиком |
+| Internet Archive | [снимок `20261210163158`](https://web.archive.org/web/20261210163158/https://github.com/rawa-anm/visual-strategy-graph) | README в том виде, в каком опубликован в тот день |
+| Internet Archive (живое демо) | [снимок `20261210163240`](https://web.archive.org/web/20261210163240/https://hl-demo.rawanga.es/) | Работающий эталонный конструктор |
+
+Для устойчивой ссылки, привязанной к содержимому, цитируйте идентификатор ревизии
+Software Heritage. Для человекочитаемой — релиз `v1.0.0` на GitHub.
+
+---
+
 ## Лицензия
 
 Apache-2.0. См. [LICENSE](LICENSE) и [NOTICE](NOTICE).

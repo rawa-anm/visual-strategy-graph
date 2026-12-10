@@ -226,6 +226,23 @@ implementaciones coincidan.
 
 ---
 
+## Registro de archivo
+
+La especificación está depositada en dos archivos públicos independientes que usted
+no controla a posteriori. Ambas capturas se hicieron el **10.12.2026** — esa fecha es
+el registro de prioridad de este documento.
+
+| Archivo | Identificador | Qué fija |
+| :- | :- | :- |
+| Software Heritage | [`swh:1:rev:8a7be369deef988bc380bba4a3acdd74e70893ea`](https://archive.softwareheritage.org/browse/revision/8a7be369deef988bc380bba4a3acdd74e70893ea/) | Árbol de fuentes, commit e historial completos |
+| Internet Archive | [captura `20261210163158`](https://web.archive.org/web/20261210163158/https://github.com/rawa-anm/visual-strategy-graph) | El README tal como se publicó ese día |
+| Internet Archive (demo en vivo) | [captura `20261210163240`](https://web.archive.org/web/20261210163240/https://hl-demo.rawanga.es/) | El constructor de referencia en ejecución |
+
+Para una referencia estable ligada al contenido, cite el identificador de revisión de
+Software Heritage. Para una legible por humanos, cite el release `v1.0.0` de GitHub.
+
+---
+
 ## Licencia
 
 Apache-2.0. Véase [LICENSE](LICENSE) y [NOTICE](NOTICE).

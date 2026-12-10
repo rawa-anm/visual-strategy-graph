@@ -221,6 +221,23 @@ rejected — the whole point of a spec is that two implementations agree.
 
 ---
 
+## Archival record
+
+The specification is deposited in two independent public archives that you do not
+control after the fact. Both were captured on **2026-12-10** — that date is the
+priority record for this document.
+
+| Archive | Identifier | What it fixes |
+| :- | :- | :- |
+| Software Heritage | [`swh:1:rev:8a7be369deef988bc380bba4a3acdd74e70893ea`](https://archive.softwareheritage.org/browse/revision/8a7be369deef988bc380bba4a3acdd74e70893ea/) | Full source tree, commit, and history |
+| Internet Archive | [snapshot `20261210163158`](https://web.archive.org/web/20261210163158/https://github.com/rawa-anm/visual-strategy-graph) | Rendered README as published that day |
+| Internet Archive (live demo) | [snapshot `20261210163240`](https://web.archive.org/web/20261210163240/https://hl-demo.rawanga.es/) | The reference builder running |
+
+Cite the Software Heritage revision id when you need a stable, content-addressed
+reference. Cite the GitHub release `v1.0.0` when you need a human-readable one.
+
+---
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
