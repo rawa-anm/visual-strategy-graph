@@ -23,6 +23,8 @@ A strategy is a **directed graph of typed nodes**. You build it by dragging bloc
 onto a canvas; the engine walks the graph in category order and returns one
 deterministic decision: `LONG`, `SHORT` or `HOLD`.
 
+![VSG builder — switching presets, nodes and signal update live](docs/assets/builder-demo.gif)
+
 ### ▶ [Try it live](https://hl-demo.rawanga.es/?utm_source=github&utm_medium=readme&utm_campaign=vsg)
 
 Public demo, no registration. Login: **`demo`** / **`demo`**.

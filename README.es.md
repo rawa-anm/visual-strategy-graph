@@ -23,6 +23,8 @@ Una estrategia es un **grafo dirigido de nodos tipados**. Se construye arrastran
 sobre un lienzo; el motor recorre el grafo en orden de categorías y devuelve una única
 decisión determinista: `LONG`, `SHORT` o `HOLD`.
 
+![Constructor VSG — cambio de presets, los nodos y la señal se actualizan en vivo](docs/assets/builder-demo.gif)
+
 ### ▶ [Probar en vivo](https://hl-demo.rawanga.es/?utm_source=github&utm_medium=readme&utm_campaign=vsg)
 
 Demo público, sin registro. Usuario: **`demo`** / **`demo`**.
