@@ -1,5 +1,7 @@
 # Visual Strategy Graph (VSG)
 
+**English** · [Русский](README.ru.md) · [Español](README.es.md)
+
 **An open format for describing trading strategies as graphs — with a conformance suite.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -66,6 +68,7 @@ sentiment — all as first-class nodes alongside classical indicators.
 | [`schema/evaluation-contract.v1.json`](schema/evaluation-contract.v1.json) | Machine-readable evaluation rules |
 | [`conformance/`](conformance/) | 7 test vectors + zero-dependency runner |
 | [`examples/adapter-hyperliquid.ts`](examples/adapter-hyperliquid.ts) | Reference adapter — how to plug in an exchange |
+| [`README.ru.md`](README.ru.md) · [`README.es.md`](README.es.md) | Same README in Russian and Spanish |
 
 ---
 
